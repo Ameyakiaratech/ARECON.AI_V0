@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arecon Tender Analysis - Grounded, reviewer-approved tender reports</title>
+  <meta name="description" content="Arecon turns tender documents into a cited, reviewer-approved analysis report. Every answer is checked against the source before it reaches the report.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f3864'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261026">
+  <link rel="stylesheet" href="/assets/css/public.css?v=20261028">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <!-- overflow-x clips the 30px reveal offset of elements not yet scrolled into view, so no sideways scrollbar appears -->
+  <main style="overflow-x: clip;">
+    <!-- ============ HERO ============ -->
+    <section class="hero bg-mesh-navy" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <span class="badge badge--dot" style="--d:0ms">Tender analysis for bid teams</span>
+          <h1 id="hero-title" style="--d:120ms">
+            Tender analysis you can <span class="accent">defend</span> in the boardroom.
+          </h1>
+          <p class="lead" style="--d:240ms">
+            Cited, reviewer-approved tender reports. Every answer is checked against its source, and unproven
+            facts are shown as <em>not found</em>.
+          </p>
+          <div class="row hero__actions" style="--d:360ms">
+            <a class="btn btn--primary" href="/login.html">Start tender analysis &rarr;</a>
+            <a class="btn btn--ghost" href="/workflow.html">See how it works</a>
+          </div>
+        </div>
+
+        <div style="--d:260ms; position:relative">
+          <div class="window" data-demo>
+            <div class="window__bar"><i></i><i></i><i></i><span>Sample tender &middot; live analysis</span></div>
+            <div class="window__body">
+              <div class="live-steps">
+                <div class="live-step" data-s="1"><span class="live-step__icon">1</span>Ingest and parse documents<span class="live-step__meta"></span></div>
+                <div class="live-step" data-s="2"><span class="live-step__icon">2</span>Index chunks with page references<span class="live-step__meta"></span></div>
+                <div class="live-step" data-s="3"><span class="live-step__icon">3</span>Ask the approved question bank<span class="live-step__meta"></span></div>
+                <div class="live-step" data-s="4"><span class="live-step__icon">4</span>Verify citation, quote and values<span class="live-step__meta"></span></div>
+              </div>
+              <div class="answer-card">
+                <div class="answer">
+                  <div class="answer__q"><span>D2-001 &middot; Bid security amount</span><span class="pill pill--verified">Verified</span></div>
+                  <div class="answer__a">Rs 25,00,000, payable by 12/03/2026</div>
+                  <div class="answer__src">tender_notice.pdf, p. 14</div>
+                </div>
+                <div class="answer">
+                  <div class="answer__q"><span>D2-002 &middot; Bid security due date</span><span class="pill pill--not_found">Not found</span></div>
+                  <div class="answer__a">Not found in tender documents</div>
+                  <div class="answer__src">Flagged for reviewer confirmation</div>
+                </div>
+                <div class="answer">
+                  <div class="answer__q"><span>GEN-02-07 &middot; Tender-specific question</span><span class="pill pill--reviewed">Reviewed</span></div>
+                  <div class="answer__a">Retention held at 10% of each running bill</div>
+                  <div class="answer__src">Clause 14.2, p. 61 &middot; corrected by reviewer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT IS ARECON ============ -->
+    <section class="ab-section" id="about" aria-labelledby="about-title">
+      <div class="container ab-about__grid">
+        <div data-reveal="left">
+          <span class="eyebrow">What is Arecon</span>
+          <h2 id="about-title" class="ab-h2">A tender analysis platform for bid teams, built on proof.</h2>
+          <p class="lead">Arecon reads tender documents, puts approved questions to them through structured prompts, and shows the page behind every answer.</p>
+          <p class="muted">Built for construction and infrastructure tenders.</p>
+        </div>
+        <div class="ab-product" data-reveal="right" data-product>
+          <div class="ab-product__tabs" role="tablist" aria-label="Arecon products">
+            <button type="button" role="tab" id="prod-1" aria-controls="prod-panel" aria-selected="true" tabindex="0" class="ab-tabs-button" data-prod="1">Pre-tender screening</button>
+            <button type="button" role="tab" id="prod-2" aria-controls="prod-panel" aria-selected="false" tabindex="-1" class="ab-tabs-button" data-prod="2">Tender analysis</button>
+          </div>
+          <div class="ab-product__panel" id="prod-panel" role="tabpanel" aria-labelledby="prod-1" data-prod-panel>
+            <h3 data-prod-title>Decide before you buy the tender</h3>
+            <p data-prod-text>Upload pre-tender documents and get a one-page snapshot, with each figure sourced.</p>
+            <ul class="ab-list" data-prod-list>
+              <li>Key figures and dates, with sources</li>
+              <li>Points to note</li>
+              <li>Decision recorded with its reason</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMS WE SOLVE ============ -->
+    <section class="ab-section ab-section--dark" id="problems-solved" aria-labelledby="problems-title">
+      <div class="container">
+        <div class="ab-intro" data-reveal>
+          <span class="eyebrow">Problems we solve</span>
+          <h2 id="problems-title" class="ab-h2">Four problems that slow bids down, and how Arecon removes each one.</h2>
+          <p class="lead">Select a problem to see how Arecon removes it.</p>
+        </div>
+        <div class="ab-issue" data-reveal data-issue>
+          <div class="ab-issue__list" role="tablist" aria-label="Problems">
+            <button type="button" role="tab" id="iss-1" aria-controls="iss-panel" aria-selected="true" tabindex="0" data-issue-btn="1"><span>01</span>Hours lost re-reading the same pack</button>
+            <button type="button" role="tab" id="iss-2" aria-controls="iss-panel" aria-selected="false" tabindex="-1" data-issue-btn="2"><span>02</span>Figures copied by hand</button>
+            <button type="button" role="tab" id="iss-3" aria-controls="iss-panel" aria-selected="false" tabindex="-1" data-issue-btn="3"><span>03</span>Versions that do not reconcile</button>
+            <button type="button" role="tab" id="iss-4" aria-controls="iss-panel" aria-selected="false" tabindex="-1" data-issue-btn="4"><span>04</span>Summaries nobody can defend</button>
+          </div>
+          <div class="ab-issue__panel" id="iss-panel" role="tabpanel" aria-labelledby="iss-1" data-issue-panel>
+            <h3 data-issue-title>Hours lost re-reading the same pack</h3>
+            <div class="ab-issue__col">
+              <p class="ab-label">The problem</p>
+              <p data-issue-problem>Hundreds of pages, re-read for every tender.</p>
+            </div>
+            <div class="ab-issue__col">
+              <p class="ab-label">How Arecon solves it</p>
+              <p data-issue-solution>The same approved questions, every time.</p>
+            </div>
+            <div class="ab-issue__col ab-issue__col--result">
+              <p class="ab-label">Result for the team</p>
+              <p data-issue-result>Analysts start from cited answers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section bg-mesh-teal" id="features">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Features</span>
+          <h2>Four capabilities, one continuous record.</h2>
+          <p class="lead">Each feature has its own page.</p>
+        </div>
+        <div class="grid grid-2" data-stagger>
+          <a class="card card--link" href="/features/question-bank.html" data-reveal>
+            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg></div>
+            <h3>Question bank</h3>
+            <p>Approved, versioned and locked before each analysis.</p>
+            <span class="card__link">Explore the question bank</span>
+          </a>
+          <a class="card card--link" href="/features/grounded-answers.html" data-reveal>
+            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Grounded answers</h3>
+            <p>Five checks on every answer.</p>
+            <span class="card__link">See the checks</span>
+          </a>
+          <a class="card card--link" href="/features/review.html" data-reveal>
+            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div>
+            <h3>Human review</h3>
+            <p>Flagged answers beside their sources.</p>
+            <span class="card__link">Review workflow</span>
+          </a>
+          <a class="card card--link" href="/features/reports.html" data-reveal>
+            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <h3>Reports &amp; outputs</h3>
+            <p>Branded PDF and DOCX, plus Excel and JSON.</p>
+            <span class="card__link">Report outputs</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ============ QUESTIONS ============ -->
+    <section class="ab-section" id="questions" aria-labelledby="faq-title">
+      <div class="container ab-faq__grid">
+        <div data-reveal="left">
+          <span class="eyebrow">Common questions</span>
+          <h2 id="faq-title" class="ab-h2">What clients ask before they start.</h2>
+          <p class="lead">More detail is on the security page.</p>
+        </div>
+        <div class="ab-faq__list" data-reveal="right">
+          <details class="ab-faq__item" open>
+            <summary>Is Arecon a general AI summariser?<span class="ab-faq__icon" aria-hidden="true"></span></summary>
+            <p>No. Structured prompts, redacted excerpts and a check on every answer.</p>
+          </details>
+          <details class="ab-faq__item">
+            <summary>What happens when an answer is not in the documents?<span class="ab-faq__icon" aria-hidden="true"></span></summary>
+            <p>It is marked not found and flagged for a reviewer.</p>
+          </details>
+          <details class="ab-faq__item">
+            <summary>Who needs to be involved?<span class="ab-faq__icon" aria-hidden="true"></span></summary>
+            <p>Analysts run it, and reviewers approve it.</p>
+          </details>
+          <details class="ab-faq__item">
+            <summary>Where are uploads and reports stored?<span class="ab-faq__icon" aria-hidden="true"></span></summary>
+            <p>Encrypted before storage. Reports are saved in your SharePoint.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta" data-reveal="scale">
+          <span class="eyebrow" style="color:#e9d9ad">Ready when you are</span>
+          <h2 style="margin-top:16px">Start your next analysis with a record you can defend.</h2>
+          <p>Sign in to start your next analysis.</p>
+          <div class="row" style="margin-top:30px">
+            <a class="btn btn--primary" href="/login.html">Start tender analysis &rarr;</a>
+            <a class="btn btn--ghost" href="/platform.html">Explore the platform</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/assets/js/site.js?v=20261026" defer></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // Product switcher in "What is Arecon".
+      var products = {
+        1: {
+          title: "Decide before you buy the tender",
+          text: "Upload pre-tender documents and get a one-page snapshot, with each figure sourced.",
+          bullets: ["Key figures and dates, with sources", "Points to note", "Decision recorded with its reason"]
+        },
+        2: {
+          title: "Analyse the tender",
+          text: "Approved questions put to the tender pack, with every answer checked against its source.",
+          bullets: ["405 approved questions", "A page citation on every answer", "Summary after reviewer approval"]
+        }
+      };
+
+      // Problem switcher in "Problems we solve".
+      var issues = {
+        1: {
+          title: "Hours lost re-reading the same pack",
+          problem: "Hundreds of pages, re-read for every tender.",
+          solution: "The same approved questions, every time.",
+          result: "Analysts start from cited answers."
+        },
+        2: {
+          title: "Figures copied by hand",
+          problem: "A transposed amount reaches the bid, with no source.",
+          solution: "Every value must appear in its quoted source.",
+          result: "Each figure points to its page."
+        },
+        3: {
+          title: "Versions that do not reconcile",
+          problem: "A corrigendum changes a figure, and nobody notices.",
+          solution: "Pre-tender analysis shows the value a corrigendum replaces.",
+          result: "The current value is clear."
+        },
+        4: {
+          title: "Summaries nobody can defend",
+          problem: "Summaries that read well but show no sources.",
+          solution: "Each sentence is checked against verified answers.",
+          result: "Every statement can be traced."
+        }
+      };
+
+      function switcher(root, buttonSelector, onSelect) {
+        if (!root) return;
+        var buttons = root.querySelectorAll(buttonSelector);
+        buttons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            buttons.forEach(function (b) {
+              var on = b === button;
+              b.setAttribute("aria-selected", on ? "true" : "false");
+              b.tabIndex = on ? 0 : -1;
+            });
+            onSelect(button);
+          });
+        });
+      }
+
+      function animate(panel) {
+        panel.removeAttribute("data-changing");
+        void panel.offsetWidth;
+        panel.setAttribute("data-changing", "");
+      }
+
+      var productRoot = document.querySelector("[data-product]");
+      if (productRoot) {
+        var productPanel = productRoot.querySelector("[data-prod-panel]");
+        switcher(productRoot, "[data-prod]", function (button) {
+          var item = products[button.getAttribute("data-prod")];
+          productPanel.setAttribute("aria-labelledby", button.id);
+          productPanel.querySelector("[data-prod-title]").textContent = item.title;
+          productPanel.querySelector("[data-prod-text]").textContent = item.text;
+          var list = productPanel.querySelector("[data-prod-list]");
+          list.innerHTML = "";
+          item.bullets.forEach(function (text) {
+            var li = document.createElement("li");
+            li.textContent = text;
+            list.appendChild(li);
+          });
+          animate(productPanel);
+        });
+      }
+
+      var issueRoot = document.querySelector("[data-issue]");
+      if (issueRoot) {
+        var issuePanel = issueRoot.querySelector("[data-issue-panel]");
+        switcher(issueRoot, "[data-issue-btn]", function (button) {
+          var item = issues[button.getAttribute("data-issue-btn")];
+          issuePanel.setAttribute("aria-labelledby", button.id);
+          issuePanel.querySelector("[data-issue-title]").textContent = item.title;
+          issuePanel.querySelector("[data-issue-problem]").textContent = item.problem;
+          issuePanel.querySelector("[data-issue-solution]").textContent = item.solution;
+          issuePanel.querySelector("[data-issue-result]").textContent = item.result;
+          animate(issuePanel);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

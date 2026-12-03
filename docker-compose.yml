@@ -1,0 +1,17 @@
+# Local stack for the API and the analysis worker. MongoDB is MongoDB Atlas (set MONGODB_URI in .env);
+# there is no Redis: the job queue lives in the MongoDB "jobs" collection.
+services:
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./output:/app/output
+
+  worker:
+    build: .
+    env_file: .env
+    command: ["python", "-m", "app.workers.worker"]
+    volumes:
+      - ./output:/app/output

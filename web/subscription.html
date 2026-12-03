@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscription plans - Arecon Tender Analysis</title>
+  <meta name="description" content="Compare the Individual, Individual Plus and Teams plans for Arecon tender analysis, and see which plan suits your bid team.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f3864'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261026">
+  <link rel="stylesheet" href="/assets/css/public.css?v=20261028">
+</head>
+<body data-page="subscription">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero bg-mesh-navy">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Subscription plans</span></nav>
+        <span class="eyebrow" style="margin-top:22px">Subscription plans</span>
+        <h1>The plan that matches how your bid work is organised.</h1>
+        <p class="lead">Three plans. One analysis standard.</p>
+      </div>
+    </section>
+
+    <div id="plans-root" class="container"></div>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="callout" data-reveal>
+          <strong>Pricing.</strong> Prices are confirmed per customer. Factor-wise analysis is in development.
+        </div>
+        <div class="chapter-nav">
+          <a href="/platform.html"><span>&larr; Previous</span><strong>Platform</strong></a>
+          <a href="/login.html"><span>Next &rarr;</span><strong>Sign in</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/assets/js/site.js?v=20261026" defer></script>
+  <script src="/assets/js/plans.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.AreconPlans.renderAll(document.getElementById("plans-root"), { mode: "site" });
+    });
+  </script>
+</body>
+</html>

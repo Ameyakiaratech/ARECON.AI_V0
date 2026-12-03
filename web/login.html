@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in - Arecon Tender Analysis</title>
+  <meta name="description" content="Sign in to the Arecon tender analysis workspace.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f3864'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261026">
+  <link rel="stylesheet" href="/assets/css/public.css?v=20261028">
+</head>
+<body data-page="login">
+  <div class="auth">
+    <aside class="auth__aside">
+      <a href="/" class="brand" style="color:#fff">
+        <span class="brand__mark" style="background:#fff;color:var(--brand)">A</span>
+        <span class="brand__name" style="color:#fff">ARECON.ai<small style="color:#aebcd6">Architecture . Engineering . Construction</small></span>
+      </a>
+      <div style="position:relative;z-index:1">
+        <h2 style="margin-bottom:18px">Every figure, traced to its page.</h2>
+        <p>Sign in to upload tenders, review answers beside their sources, and download approved reports.</p>
+        <ul class="list" style="margin-top:28px;color:#dfe7f5">
+          <li style="color:#dfe7f5">Upload analyses your tender pack</li>
+          <li style="color:#dfe7f5">Reviewers confirm every flagged answer</li>
+          <li style="color:#dfe7f5">Reports are versioned and filed per tender</li>
+        </ul>
+      </div>
+      <p class="small" style="position:relative;z-index:1;color:#aebcd6">Strictly confidential analysis platform</p>
+    </aside>
+
+    <main class="auth__main">
+      <div class="auth__box">
+        <a href="/" class="btn btn--link small" style="margin-bottom:28px;display:inline-flex">&larr; Back to home</a>
+        <h1>Sign in</h1>
+        <p class="muted" style="margin-bottom:28px">Use the username and password issued by your administrator.</p>
+
+        <div id="loginNotice" class="notice notice--error hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <input class="input" id="username" name="username" autocomplete="username" required minlength="3" placeholder="your.name">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+          </div>
+          <button class="btn btn--primary" id="loginButton" type="submit" style="width:100%">Sign in</button>
+        </form>
+
+        <p class="small muted" style="margin-top:24px">Access is by invitation. Contact your administrator to get an account.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/login.js"></script>
+</body>
+</html>

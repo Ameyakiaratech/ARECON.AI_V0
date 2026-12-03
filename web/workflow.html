@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works - Arecon Tender Analysis</title>
+  <meta name="description" content="Six gated steps from tender upload to an approved, cited report.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f3864'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261026">
+  <link rel="stylesheet" href="/assets/css/public.css?v=20261028">
+</head>
+<body data-page="workflow">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero bg-mesh-navy">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>How it works</span></nav>
+        <span class="eyebrow" style="margin-top:22px">The workflow</span>
+        <h1>From a tender pack to an approved report, one gate at a time.</h1>
+        <p class="lead">Six gated steps. Nothing is released without a reviewer's approval.</p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-top:24px">
+      <div class="story" data-story>
+        <div class="story__steps">
+
+          <article class="story__step is-active" data-step="0">
+            <span class="num">Step 01 &middot; Gate 0</span>
+            <h3>Upload and check every file</h3>
+            <p>Each file is checked, scanned for malware and encrypted.</p>
+          </article>
+
+          <article class="story__step" data-step="1">
+            <span class="num">Step 02 &middot; Index</span>
+            <h3>Keep the page</h3>
+            <p>Every chunk keeps its document and page.</p>
+          </article>
+
+          <article class="story__step" data-step="2">
+            <span class="num">Step 03 &middot; Ask</span>
+            <h3>Ask from excerpts only</h3>
+            <p>Each approved question goes to the model as a structured prompt, with a few redacted excerpts.</p>
+          </article>
+
+          <article class="story__step" data-step="3">
+            <span class="num">Step 04 &middot; Verify</span>
+            <h3>Five checks on every answer</h3>
+            <p>Every answer is checked. A failure gets one retry, then becomes "not found".</p>
+          </article>
+
+          <article class="story__step" data-step="4">
+            <span class="num">Step 05 &middot; Review &middot; Gate 4</span>
+            <h3>A person approves what is flagged</h3>
+            <p>Reviewers confirm, correct or exclude each flagged answer. Approval waits until every flag is resolved.</p>
+          </article>
+
+          <article class="story__step" data-step="5">
+            <span class="num">Step 06 &middot; Render</span>
+            <h3>Produce the report and the analysis</h3>
+            <p>The approved report is rendered and filed with its analysis.</p>
+          </article>
+        </div>
+
+        <div class="story__sticky" aria-hidden="false">
+          <div class="story-progress" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i><i></i><i></i></div>
+
+          <!-- Panel 1: Upload -->
+          <div class="story__panel is-active" data-panel="0">
+            <div class="window">
+              <div class="window__bar"><i></i><i></i><i></i><span>Upload &middot; Mahad Colony</span></div>
+              <div class="window__body">
+                <table class="mini-table">
+                  <thead><tr><th>File</th><th>Type</th><th>Check</th></tr></thead>
+                  <tbody>
+                    <tr><td>Notice_Volume_1.pdf</td><td>PDF</td><td><span class="pill pill--verified">Passed</span></td></tr>
+                    <tr><td>BOQ_Annexure_V.xlsx</td><td>XLSX</td><td><span class="pill pill--verified">Passed</span></td></tr>
+                    <tr><td>Corrigendum_2.docx</td><td>DOCX</td><td><span class="pill pill--verified">Passed</span></td></tr>
+                  </tbody>
+                </table>
+                <div class="row" style="margin-top:16px"><span class="badge badge--dot">Encrypted in database</span><span class="badge">Malware scan clean</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Index -->
+          <div class="story__panel" data-panel="1">
+            <div class="window">
+              <div class="window__bar"><i></i><i></i><i></i><span>Index &middot; chunks with page references</span></div>
+              <div class="window__body">
+                <div class="kpis">
+                  <div class="kpi"><b>412</b><span>Pages read</span></div>
+                  <div class="kpi"><b>1,268</b><span>Chunks</span></div>
+                  <div class="kpi"><b>100%</b><span>Page-linked</span></div>
+                </div>
+                <table class="mini-table">
+                  <tbody>
+                    <tr><td>Chunk 0412</td><td>Notice_Volume_1.pdf &middot; p. 14</td></tr>
+                    <tr><td>Chunk 0413</td><td>Notice_Volume_1.pdf &middot; p. 14</td></tr>
+                    <tr><td>Chunk 0901</td><td>Corrigendum_2.docx &middot; block 3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Ask -->
+          <div class="story__panel" data-panel="2">
+            <div class="window">
+              <div class="window__bar"><i></i><i></i><i></i><span>Ask &middot; D2-001 Bid security amount</span></div>
+              <div class="window__body">
+                <div class="answer is-in" style="margin-bottom:12px">
+                  <div class="answer__q"><span>Question</span><span class="pill pill--progress">Approved bank</span></div>
+                  <div class="answer__a" style="font-weight:500">What is the bid security amount required for this tender?</div>
+                </div>
+                <div class="answer is-in">
+                  <div class="answer__q"><span>Excerpt sent to the model</span><span class="pill pill--neutral">Masked</span></div>
+                  <div class="answer__a" style="font-weight:400;color:var(--ink-2);font-size:0.88rem">Bid security shall be 2% of the estimated cost, Rs 25,00,000, payable by 12/03/2026 to the <span style="background:var(--accent-soft);padding:0 4px;border-radius:4px">[[EMAIL_1]]</span> contact.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Verify -->
+          <div class="story__panel" data-panel="3">
+            <div class="window">
+              <div class="window__bar"><i></i><i></i><i></i><span>Verify &middot; D2-001</span></div>
+              <div class="window__body">
+                <div class="live-steps" style="margin-bottom:0">
+                  <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>Schema matches the answer contract<span class="live-step__meta">pass</span></div>
+                  <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>Citation belongs to this tender, page 14<span class="live-step__meta">pass</span></div>
+                  <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>Quote appears in the source chunk<span class="live-step__meta">pass</span></div>
+                  <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>Figures in the value match the quote<span class="live-step__meta">pass</span></div>
+                  <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>No conflicting corrigendum<span class="live-step__meta">pass</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 5: Review -->
+          <div class="story__panel" data-panel="4">
+            <div class="window">
+              <div class="window__bar"><i></i><i></i><i></i><span>Review &middot; Gate 4</span></div>
+              <div class="window__body">
+                <div class="kpis">
+                  <div class="kpi"><b>3</b><span>Flagged</span></div>
+                  <div class="kpi"><b>1</b><span>Corrected</span></div>
+                  <div class="kpi"><b>0</b><span>Unresolved</span></div>
+                </div>
+                <div class="answer is-in">
+                  <div class="answer__q"><span>D2-002 &middot; Bid security due date</span><span class="pill pill--not_found">Not found</span></div>
+                  <div class="answer__src" style="margin-top:10px">Reviewer enters 12/03/2026 with page 14 as the source. The correction is re-checked before it is saved.</div>
+                  <div class="row" style="margin-top:12px"><span class="btn btn--primary btn--sm">Confirm</span><span class="btn btn--ghost btn--sm">Exclude</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 6: Render -->
+          <div class="story__panel" data-panel="5">
+            <div class="window">
+              <div class="window__bar"><i></i><i></i><i></i><span>Render &middot; report v1</span></div>
+              <div class="window__body">
+                <div class="row" style="justify-content:space-between;margin-bottom:18px">
+                  <div><b style="color:var(--ink)">Tender analysis report</b><div class="small muted">Approved by reviewer &middot; SHA-256 recorded</div></div>
+                  <span class="pill pill--verified">Approved</span>
+                </div>
+                <div class="mono" style="font-size:0.85rem;line-height:1.9;color:var(--ink-2);background:var(--bg-soft);border-radius:12px;padding:14px 16px">
+                  output/Mahad Colony Notice/<br>
+                  &nbsp;&nbsp;report_v1.pdf<br>
+                  &nbsp;&nbsp;analysis_v1.xlsx<br>
+                  &nbsp;&nbsp;analysis_v1.json
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="margin-top:40px">
+      <div class="container">
+        <div class="chapter-nav" style="margin-top:56px">
+          <a href="/platform.html"><span>&larr; Previous</span><strong>Platform overview</strong></a>
+          <a href="/security.html"><span>Next &rarr;</span><strong>Security model</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/assets/js/site.js?v=20261026" defer></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security - Arecon Tender Analysis</title>
+  <meta name="description" content="How Arecon isolates the language model, limits data access, masks personal data and keeps a full audit trail.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f3864'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261026">
+  <link rel="stylesheet" href="/assets/css/public.css?v=20261028">
+</head>
+<body data-page="security">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero bg-mesh-teal">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Security</span></nav>
+        <span class="eyebrow" style="margin-top:22px">Security</span>
+        <h1>The model reads. It never writes, and it never speaks unchecked.</h1>
+        <p class="lead">The controls sit around the model, not inside it.</p>
+      </div>
+    </section>
+
+
+    <!-- Threats -->
+    <section class="section bg-topo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Threats and controls</span>
+          <h2>Each risk has a control.</h2>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden" data-reveal>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th style="width:38%">Risk</th><th>Control</th></tr></thead>
+              <tbody>
+                <tr><td><b style="color:var(--ink)">Instructions hidden in a tender</b></td><td>Removed. Excerpts are treated as data only.</td></tr>
+                <tr><td><b style="color:var(--ink)">The model writes or deletes data</b></td><td>Not possible. No credentials, no write access.</td></tr>
+                <tr><td><b style="color:var(--ink)">One tender leaks into another</b></td><td>Retrieval is limited to one tender.</td></tr>
+                <tr><td><b style="color:var(--ink)">Personal data sent to a provider</b></td><td>Masked before any text leaves Arecon.</td></tr>
+                <tr><td><b style="color:var(--ink)">Invented numbers, dates or clauses</b></td><td>Every value must appear in its quoted source.</td></tr>
+                <tr><td><b style="color:var(--ink)">Secrets exposed</b></td><td>Read from configuration only. Never logged.</td></tr>
+                <tr><td><b style="color:var(--ink)">Answers altered after approval</b></td><td>Append-only audit trail. Approved reports are hashed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access & storage -->
+    <section class="section">
+      <div class="container split">
+        <div data-reveal="left">
+          <span class="eyebrow">Access and storage</span>
+          <h2 style="margin:14px 0 18px">Who sees what.</h2>
+          <ul class="list">
+            <li>Role-based access with short-lived sessions</li>
+            <li>Uploads and reports encrypted at rest</li>
+            <li>Every action logged with who and when</li>
+          </ul>
+        </div>
+        <div class="card" data-reveal="right" style="padding:30px">
+          <table class="mini-table">
+            <thead><tr><th>Role</th><th>Can do</th></tr></thead>
+            <tbody>
+              <tr><td>Analyst</td><td>Upload tenders, track status, render reports</td></tr>
+              <tr><td>Reviewer</td><td>Review answers, approve</td></tr>
+              <tr><td>Admin</td><td>Manage question bank, users and audit trail</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limit -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="callout" data-reveal>
+          <strong>An honest limit.</strong> No model is always right. Unproven answers are caught by checks,
+          retried once, then shown as "not found". Every fact carries a page citation.
+        </div>
+        <div class="chapter-nav">
+          <a href="/platform.html"><span>&larr; Previous</span><strong>Platform</strong></a>
+          <a href="/login.html"><span>Next &rarr;</span><strong>Sign in</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/assets/js/site.js?v=20261026" defer></script>
+</body>
+</html>

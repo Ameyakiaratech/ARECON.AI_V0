@@ -1,0 +1,23 @@
+# Secrets and local data
+.env
+storage/
+*.enc
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local runtime output
+logs/
+output/
+*.log

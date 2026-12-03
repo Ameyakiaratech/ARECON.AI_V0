@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grounded answers - Arecon Tender Analysis</title>
+  <meta name="description" content="Every answer is retrieved from the tender, checked against its source and retried once before a safe not-found.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f3864'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261026">
+  <link rel="stylesheet" href="/assets/css/public.css?v=20261028">
+</head>
+<body data-page="feature-grounded-answers">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero bg-mesh-teal">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform.html">Platform</a><span>/</span><span>Grounded answers</span></nav>
+        <span class="eyebrow" style="margin-top:22px">Grounded answers</span>
+        <h1>An answer is only as good as the page it cites.</h1>
+        <p class="lead">Retrieved from the tender, answered, then checked independently.</p>
+        <div class="row" style="margin-top:30px">
+          <a class="btn btn--primary" href="/login.html">Start tender analysis &rarr;</a>
+          <a class="btn btn--ghost" href="#chapter-1">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="chapter-1">
+      <div class="chapter">
+        <div data-reveal="left">
+          <span class="chapter__num">01</span>
+          <span class="eyebrow">Retrieve</span>
+          <h2 style="margin:14px 0 18px">Only passages from this tender.</h2>
+          <p class="lead">Excerpts are capped, and personal details are masked first.</p>
+        </div>
+        <div class="chapter__visual" data-reveal="right">
+          <div class="window">
+            <div class="window__bar"><i></i><i></i><i></i><span>Retrieve &middot; D2-001</span></div>
+            <div class="window__body">
+              <div class="answer is-in" style="margin-bottom:10px"><div class="answer__q"><span>Chunk 0412 &middot; Notice p. 14</span><span class="pill pill--progress">Match 0.91</span></div><div class="answer__a" style="font-weight:400;color:var(--ink-2);font-size:0.9rem">Bid security shall be 2% of the estimated cost, Rs 25,00,000, payable by 12/03/2026.</div></div>
+              <div class="answer is-in"><div class="answer__q"><span>Chunk 0413 &middot; Notice p. 14</span><span class="pill pill--neutral">Match 0.84</span></div><div class="answer__a" style="font-weight:400;color:var(--ink-2);font-size:0.9rem">Bid security is to be submitted in the form of a bank guarantee.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="chapter chapter--flip">
+        <div class="chapter__visual" data-reveal="left">
+          <div class="card" style="padding:30px">
+            <div class="live-steps" style="margin-bottom:0">
+              <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>Schema matches the answer contract<span class="live-step__meta">pass</span></div>
+              <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>Citation belongs to this tender<span class="live-step__meta">pass</span></div>
+              <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>Quote appears in the source<span class="live-step__meta">pass</span></div>
+              <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>Figures in the value match the quote<span class="live-step__meta">pass</span></div>
+              <div class="live-step is-on is-done"><span class="live-step__icon">&#10003;</span>No conflicting corrigendum<span class="live-step__meta">pass</span></div>
+            </div>
+          </div>
+        </div>
+        <div data-reveal="right">
+          <span class="chapter__num">02</span>
+          <span class="eyebrow">Verify</span>
+          <h2 style="margin:14px 0 18px">Five checks on every answer.</h2>
+          <p class="lead">One failed check stops the answer.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section bg-dark-teal">
+      <div class="container">
+        <div class="callout" data-reveal>
+          <strong>Summaries are fact-checked too.</strong> Any figure, date or name without evidence is removed before the report is built.
+        </div>
+        <div class="chapter-nav">
+          <a href="/features/question-bank.html"><span>&larr; Previous feature</span><strong>Question bank</strong></a>
+          <a href="/features/review.html"><span>Next feature &rarr;</span><strong>Human review</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/assets/js/site.js?v=20261026" defer></script>
+</body>
+</html>
