@@ -1,0 +1,1 @@
+import{r as e,t}from"./mountPage-BsHLfOn-.js";/* empty css             *//* empty css              *//* empty css                    */import{i as n,t as r}from"./documents-B_hPYDur.js";var i=e();t(`cookies`,(0,i.jsx)(n,{document:r}));
