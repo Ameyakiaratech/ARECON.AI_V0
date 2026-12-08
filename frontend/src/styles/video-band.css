@@ -1,0 +1,56 @@
+/* Full-width video band. Shared by the How it works and Our team pages. */
+
+.vb {
+  position: relative;
+  background: #2d2823;
+}
+
+.vb video {
+  display: block;
+  width: 100%;
+  height: min(78vh, 760px);
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.vb__toggle {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #2d2823;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.vb__toggle:focus-visible {
+  outline: 2px solid #ffa500;
+  outline-offset: 3px;
+}
+
+.vb__icon {
+  display: block;
+}
+
+.vb__icon--pause {
+  width: 14px;
+  height: 16px;
+  background:
+    linear-gradient(currentColor, currentColor) left / 5px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) right / 5px 100% no-repeat;
+}
+
+.vb__icon--play {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent currentColor;
+}

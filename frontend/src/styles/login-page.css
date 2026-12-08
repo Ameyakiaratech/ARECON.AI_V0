@@ -1,0 +1,264 @@
+/* Sign-in page in the style of the public site: a light-blue glass background, a centred card and the ARECON logo.
+   Prefix: lg-. */
+
+html:has(.lg),
+body:has(.lg) {
+  background: #eef6ff;
+}
+
+.lg {
+  --lg-ink: #0b2545;
+  --lg-body: #2a4262;
+  --lg-muted: #5a7090;
+  --lg-blue-deep: #0d4a94;
+  --lg-accent: #ffa500;
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--lg-body);
+  font-family: var(--font-primary, system-ui, sans-serif);
+  background: linear-gradient(180deg, #f3f9ff 0%, #e6f1fd 55%, #f4f9ff 100%);
+}
+
+.lg__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.8;
+  animation: lg-drift 24s ease-in-out infinite alternate;
+}
+
+.lg__blob--1 {
+  top: -12%;
+  left: -8%;
+  width: 52vw;
+  height: 52vw;
+  background: radial-gradient(circle, rgba(120, 186, 255, 0.7), rgba(120, 186, 255, 0) 70%);
+}
+
+.lg__blob--2 {
+  bottom: -14%;
+  right: -10%;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle, rgba(92, 160, 245, 0.55), rgba(92, 160, 245, 0) 70%);
+  animation-duration: 30s;
+  animation-delay: -8s;
+}
+
+.lg__blob--3 {
+  top: 40%;
+  left: 50%;
+  width: 30vw;
+  height: 30vw;
+  background: radial-gradient(circle, rgba(255, 196, 96, 0.2), rgba(255, 196, 96, 0) 70%);
+  animation-duration: 34s;
+  animation-delay: -16s;
+}
+
+@keyframes lg-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3vw, -2vh, 0) scale(1.1);
+  }
+}
+
+.lg__main {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  min-height: 100vh;
+  padding: 72px 20px 40px;
+}
+
+.lg__back {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  color: var(--lg-blue-deep);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lg__back:hover {
+  color: var(--lg-ink);
+  text-decoration: underline;
+}
+
+.lg__card {
+  position: relative;
+  width: min(440px, 100%);
+  padding: clamp(28px, 4vw, 44px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 26px 60px rgba(30, 90, 160, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: lg-rise 0.7s ease both;
+}
+
+@keyframes lg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lg__logo {
+  display: block;
+  width: max-content;
+  margin-bottom: 18px;
+}
+
+.lg__logo img {
+  display: block;
+  height: 56px;
+  width: auto;
+}
+
+.lg__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lg-blue-deep);
+}
+
+.lg__eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--lg-accent);
+}
+
+.lg__card h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--lg-ink);
+}
+
+.lg__lead {
+  margin: 0 0 22px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--lg-muted);
+}
+
+.lg__card form {
+  display: grid;
+  gap: 16px;
+}
+
+.lg__card .field {
+  display: grid;
+  gap: 6px;
+}
+
+.lg__card label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--lg-ink);
+}
+
+.lg__card .input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(13, 74, 148, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--lg-ink);
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lg__card .input:focus {
+  outline: none;
+  border-color: var(--lg-blue-deep);
+  box-shadow: 0 0 0 4px rgba(29, 111, 214, 0.18);
+}
+
+.lg__card .btn--primary {
+  margin-top: 6px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lg-blue-deep);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 14px 30px rgba(13, 74, 148, 0.25);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.lg__card .btn--primary:hover:not(:disabled) {
+  background: var(--lg-ink);
+  transform: translateY(-1px);
+}
+
+.lg__card .btn--primary:disabled {
+  opacity: 0.7;
+}
+
+.lg__card .notice {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.lg__card .notice--error {
+  background: #fdecec;
+  color: #8a1f1f;
+}
+
+.lg__card .notice--info {
+  background: #e6f1fd;
+  color: var(--lg-blue-deep);
+}
+
+.lg__card .hidden {
+  display: none;
+}
+
+.lg__note {
+  margin: 22px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--lg-muted);
+}
+
+.lg__foot {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--lg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg__blob,
+  .lg__card {
+    animation: none;
+  }
+}

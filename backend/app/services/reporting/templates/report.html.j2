@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>{{ model.title }} - {{ model.tender_name }}</title>
+<style>
+  /* Design tokens: mirror app/services/reporting/theme.py */
+  :root {
+    --navy: {{ palette.navy }};
+    --navy-dark: {{ palette.navy_dark }};
+    --gold: {{ palette.gold }};
+    --gold-tint: {{ palette.gold_tint }};
+    --red: {{ palette.red }};
+    --red-tint: {{ palette.red_tint }};
+    --pink: {{ palette.pink }};
+    --amber: {{ palette.amber }};
+    --orange: {{ palette.orange }};
+    --ochre: {{ palette.ochre }};
+    --green-tint: {{ palette.green_tint }};
+    --text: {{ palette.text }};
+    --muted: {{ palette.muted }};
+    --grid: {{ palette.grid }};
+    --zebra: {{ palette.zebra }};
+    --label: {{ palette.label }};
+    --panel: {{ palette.panel }};
+  }
+
+  @page {
+    size: Letter;
+    margin: 27mm 17mm 18mm 17mm;
+    @top-left {
+      content: "{{ header_text }}";
+      font: 7.5pt {{ font_stack }};
+      color: var(--muted);
+      border-bottom: 0.75pt solid var(--gold);
+      padding-bottom: 3pt;
+      width: 100%;
+      text-align: left;
+    }
+    @top-right {
+      content: "{{ model.classification | upper }}";
+      font: bold 7.5pt {{ font_stack }};
+      color: var(--red);
+      border-bottom: 0.75pt solid var(--gold);
+      padding-bottom: 3pt;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font: 7.5pt {{ font_stack }};
+      color: var(--muted);
+    }
+  }
+  @page :first {
+    margin-top: 16mm;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+    @bottom-center { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: {{ font_stack }};
+    font-size: 9pt;
+    line-height: 1.38;
+    color: var(--text);
+    background: #ffffff;
+    margin: 0;
+  }
+  p { margin: 0 0 6pt 0; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+
+  /* ---------- Cover ---------- */
+  .cover-logo { height: 40pt; margin-bottom: 96pt; }
+  .classification { color: var(--red); font-weight: bold; font-size: 9pt; letter-spacing: 1pt; text-align: center; margin-bottom: 10pt; }
+  .cover-title { color: var(--navy); font-size: 24pt; font-weight: bold; text-align: center; margin: 0 0 8pt 0; text-transform: uppercase; }
+  .cover-subtitle { color: var(--navy); font-size: 13pt; font-weight: bold; text-align: center; margin: 0 0 4pt 0; }
+  .cover-ref { text-align: center; color: var(--text); font-size: 10pt; margin-bottom: 28pt; }
+  table.kv { width: 100%; border-collapse: collapse; }
+  table.kv td { border-bottom: 0.5pt solid var(--grid); padding: 6pt 7pt; vertical-align: top; font-size: 8.5pt; }
+  table.kv td.k { background: var(--label); font-weight: bold; width: 32%; color: var(--text); }
+
+  /* ---------- Headings ---------- */
+  h1.section {
+    color: var(--navy); font-size: 15pt; font-weight: bold;
+    margin: 0 0 4pt 0; padding-bottom: 5pt;
+    border-bottom: 1.5pt solid var(--gold);
+    break-before: page; break-after: avoid;
+  }
+  h1.section.first { break-before: auto; }
+  h2.sub { color: var(--gold); font-size: 10.5pt; font-weight: bold; margin: 14pt 0 5pt 0; break-after: avoid; }
+  .domain { color: var(--muted); font-size: 8.5pt; margin: 0 0 6pt 0; }
+  .lede { color: var(--text); font-size: 9pt; margin: 6pt 0 10pt 0; }
+
+  /* ---------- Tables ---------- */
+  table.grid { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt 0; }
+  table.grid th {
+    background: var(--navy); color: #ffffff; font-weight: bold; text-align: left;
+    padding: 5pt 6pt; font-size: 8pt; border: 0.5pt solid var(--navy);
+  }
+  table.grid td { padding: 4.5pt 6pt; border-bottom: 0.5pt solid var(--grid); font-size: 8pt; vertical-align: top; }
+  table.grid tbody tr:nth-child(even) td { background: var(--zebra); }
+  table.grid tr { break-inside: avoid; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.center { text-align: center; }
+  td.muted { color: var(--muted); }
+
+  /* Status pills, same semantics as the reference risk column */
+  td.status { text-align: center; font-weight: bold; font-size: 7.2pt; letter-spacing: 0.3pt; }
+  td.status-verified { background: var(--green-tint) !important; }
+  td.status-reviewed { background: var(--amber) !important; }
+  td.status-not_found { background: var(--pink) !important; }
+  .tag { font-size: 6.5pt; font-weight: bold; color: #ffffff; background: var(--navy); padding: 1pt 3pt; margin-left: 3pt; border-radius: 1.5pt; vertical-align: middle; }
+  .tag.new { background: var(--orange); }
+  .nf { color: var(--red); font-style: italic; }
+
+  /* ---------- KPI tiles (dashboard) ---------- */
+  table.tiles { width: 100%; border-collapse: separate; border-spacing: 4pt; margin: 4pt -4pt 10pt -4pt; }
+  table.tiles td { width: 20%; height: 58pt; text-align: center; color: #ffffff; padding: 6pt 3pt; vertical-align: middle; }
+  table.tiles .big { font-size: 15pt; font-weight: bold; display: block; }
+  table.tiles .lbl { font-size: 6.6pt; text-transform: uppercase; letter-spacing: 0.4pt; display: block; margin-top: 2pt; }
+  table.tiles .cap { font-size: 6.3pt; display: block; margin-top: 1pt; opacity: 0.95; }
+  .t-navy { background: var(--navy-dark); }
+  .t-ochre { background: var(--ochre); }
+  .t-red { background: var(--red); }
+  .t-amber { background: var(--amber); }
+  .t-orange { background: var(--orange); }
+  .t-pink { background: var(--pink); color: var(--text) !important; }
+
+  /* ---------- Call-outs ---------- */
+  .callout { padding: 7pt 9pt; margin: 8pt 0 12pt 0; border-left: 3pt solid var(--gold); background: var(--gold-tint); break-inside: avoid; }
+  .callout h3 { color: var(--navy); font-size: 9pt; margin: 0 0 3pt 0; }
+  .callout.warn { border-left-color: var(--red); background: var(--red-tint); }
+  .callout ul, .summary ul { margin: 2pt 0 0 13pt; padding: 0; }
+  .callout li, .summary li { margin-bottom: 2.5pt; }
+  .summary { margin: 4pt 0 10pt 0; }
+  .summary-title { color: var(--navy); font-weight: bold; font-size: 8.5pt; margin: 6pt 0 2pt 0; }
+
+  .approval td { height: 26pt; }
+  .small { font-size: 7.5pt; color: var(--muted); }
+  .toc a { display: block; padding: 4pt 0; border-bottom: 0.4pt dotted var(--grid); font-size: 9.5pt; }
+  .toc a::after { content: target-counter(attr(href), page); float: right; color: var(--muted); }
+  .chart { width: 100%; margin: 4pt 0 8pt 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  {% if logo_src %}<img class="cover-logo" src="{{ logo_src }}" alt="{{ organisation }} logo">{% endif %}
+  <div class="classification">{{ model.classification | upper }}</div>
+  <h1 class="cover-title">{{ model.title }}</h1>
+  <div class="cover-subtitle">{{ model.tender_name }}</div>
+  <div class="cover-ref">Tender reference {{ model.control.tender_reference }}</div>
+  <table class="kv">
+    <tr><td class="k">Tender</td><td>{{ model.tender_name }}</td></tr>
+    <tr><td class="k">Source documents</td><td>{{ model.control.source_documents | join(", ") or "-" }}</td></tr>
+    <tr><td class="k">Question bank</td><td>{% if model.control.question_bank_version %}Version {{ model.control.question_bank_version }} (locked){% else %}-{% endif %}</td></tr>
+    <tr><td class="k">Approved by</td><td>{{ model.control.approved_by }}</td></tr>
+    <tr><td class="k">Approved on</td><td>{% if model.control.approved_at %}{{ model.control.approved_at.strftime("%d %B %Y") }}{% else %}-{% endif %}</td></tr>
+    <tr><td class="k">Report date</td><td>{{ model.control.report_date.strftime("%d %B %Y") }} &middot; Version {{ model.control.report_version }}</td></tr>
+    <tr><td class="k">Classification</td><td>{{ model.classification }}</td></tr>
+  </table>
+</section>
+
+<!-- ============ DOCUMENT CONTROL ============ -->
+<h1 class="section" id="control">Document control</h1>
+<table class="grid">
+  <thead><tr><th>Version</th><th>Date</th><th>Description</th><th>Prepared by</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>{{ model.control.report_version }}.0</td>
+      <td>{{ model.control.report_date.strftime("%d %b %Y") }}</td>
+      <td>Report generated from approved answers and section summaries</td>
+      <td>{{ organisation }} analysis pipeline</td>
+    </tr>
+  </tbody>
+</table>
+<h2 class="sub">Confidentiality notice</h2>
+<p class="lede">This report and everything in it is strictly confidential and prepared solely for the internal use of the
+management of the bidding organisation. It must not be circulated, copied or disclosed to any third party without prior
+written authorisation.</p>
+
+<!-- ============ CONTENTS ============ -->
+<h1 class="section" id="contents">Table of contents</h1>
+<div class="toc">
+  <a href="#dashboard">1. Executive dashboard</a>
+  <a href="#summary">2. Executive summary</a>
+  {% for section in model.sections %}
+  <a href="#sec-{{ section.number }}">{{ section.name }}</a>
+  {% endfor %}
+  <a href="#attention">Items requiring attention</a>
+  <a href="#method">Methodology and controls</a>
+  <a href="#approval">Approval</a>
+</div>
+
+<!-- ============ 1. DASHBOARD ============ -->
+<h1 class="section" id="dashboard">1. Executive dashboard</h1>
+<p class="lede">One-glance view of how completely the tender was analysed, what was found, and what needs a reviewer's attention.</p>
+
+<table class="tiles">
+  <tr>
+    <td class="t-navy"><span class="big">{{ model.dashboard.total_questions }}</span><span class="lbl">Questions</span><span class="cap">in this report</span></td>
+    <td class="t-ochre"><span class="big">{{ model.dashboard.answered }}</span><span class="lbl">Answered</span><span class="cap">with citations</span></td>
+    <td class="t-red"><span class="big">{{ model.dashboard.not_found }}</span><span class="lbl">Not found</span><span class="cap">not in documents</span></td>
+    <td class="t-amber"><span class="big">{{ model.dashboard.reviewed }}</span><span class="lbl">Reviewed</span><span class="cap">corrected or confirmed</span></td>
+    <td class="t-navy"><span class="big">{{ model.dashboard.sections }}</span><span class="lbl">Sections</span><span class="cap">report headings</span></td>
+  </tr>
+  <tr>
+    <td class="t-orange"><span class="big">{{ "%.1f" | format(model.dashboard.coverage_pct) }}%</span><span class="lbl">Coverage</span><span class="cap">answered share</span></td>
+    <td class="t-amber"><span class="big">{{ model.dashboard.attention_items }}</span><span class="lbl">Attention</span><span class="cap">items to review</span></td>
+    <td class="t-ochre"><span class="big">{{ model.dashboard.generated_questions }}</span><span class="lbl">Tender-specific</span><span class="cap">generated questions</span></td>
+    <td class="t-pink"><span class="big">{{ model.dashboard.summary_sentences_removed }}</span><span class="lbl">Facts removed</span><span class="cap">failed Gate 3 check</span></td>
+    <td class="t-navy"><span class="big">{{ model.control.question_bank_version or "-" }}</span><span class="lbl">Bank version</span><span class="cap">locked question set</span></td>
+  </tr>
+</table>
+
+<h2 class="sub">Coverage by section</h2>
+{% if chart_src %}<img class="chart" src="{{ chart_src }}" alt="Verified, reviewed and not-found questions by section">{% endif %}
+<table class="grid">
+  <thead>
+    <tr><th>Section</th><th class="num">Questions</th><th class="num">Answered</th><th class="num">Not found</th><th class="num">Coverage</th></tr>
+  </thead>
+  <tbody>
+    {% for section in model.sections %}
+    <tr>
+      <td>{{ section.name }}</td>
+      <td class="num">{{ section.total }}</td>
+      <td class="num">{{ section.answered }}</td>
+      <td class="num">{{ section.not_found }}</td>
+      <td class="num">{{ "%.0f" | format(section.coverage_pct) }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- ============ 2. EXECUTIVE SUMMARY ============ -->
+<h1 class="section" id="summary">2. Executive summary</h1>
+<div class="callout">
+  <h3>Headline</h3>
+  <p>{{ model.dashboard.total_questions }} questions were analysed across {{ model.dashboard.sections }} sections.
+  {{ model.dashboard.answered }} ({{ "%.0f" | format(model.dashboard.coverage_pct) }}%) are answered with a page citation.
+  {{ model.dashboard.not_found }} are not found in the tender documents, and {{ model.dashboard.attention_items }} items
+  need a reviewer's attention.</p>
+</div>
+{% for section in model.sections if section.summary %}
+<div class="summary">
+  <div class="summary-title">{{ section.name }}</div>
+  <ul>{% for sentence in section.summary %}<li>{{ sentence }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}
+
+<!-- ============ 3..N. SECTIONS ============ -->
+{% for section in model.sections %}
+<h1 class="section" id="sec-{{ section.number }}">{{ section.name }}</h1>
+{% if section.domain %}<p class="domain">Domain: {{ section.domain }}</p>{% endif %}
+{% if section.summary %}
+<div class="callout">
+  <h3>Section summary</h3>
+  <ul>{% for sentence in section.summary %}<li>{{ sentence }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+<table class="grid">
+  <thead>
+    <tr>
+      <th style="width:9%">ID</th>
+      <th style="width:33%">Question</th>
+      <th style="width:27%">Answer</th>
+      <th style="width:19%">Source</th>
+      <th style="width:12%" class="center">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in section.rows %}
+    <tr>
+      <td>{{ row.question_id }}{% if row.generated %}<span class="tag new">NEW</span>{% endif %}</td>
+      <td>{{ row.question }}</td>
+      <td>{% if row.status.value == "not_found" %}<span class="nf">{{ row.answer }}</span>{% else %}{{ row.answer }}{% endif %}</td>
+      <td class="muted">{{ row.source }}</td>
+      <td class="status status-{{ row.status.value }}">{{ status_labels[row.status.value] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endfor %}
+
+<!-- ============ ATTENTION ============ -->
+<h1 class="section" id="attention">Items requiring attention</h1>
+{% if model.attention %}
+<div class="callout warn">
+  <h3>Reviewer focus</h3>
+  <p>These answers were not found in the documents or needed a corrigendum or a reviewer's confirmation.</p>
+</div>
+<table class="grid">
+  <thead><tr><th style="width:12%">ID</th><th style="width:34%">Section</th><th>Reason</th></tr></thead>
+  <tbody>
+    {% for item in model.attention %}
+    <tr><td>{{ item.question_id }}</td><td>{{ item.section }}</td><td>{{ item.reason }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="lede">No items require attention. Every answer was verified against its source.</p>
+{% endif %}
+
+<!-- ============ METHODOLOGY ============ -->
+<h1 class="section" id="method">Methodology and controls</h1>
+<div class="callout">
+  <h3>How these answers were produced</h3>
+  <ul>{% for line in model.methodology %}<li>{{ line }}</li>{% endfor %}</ul>
+</div>
+<div class="callout warn">
+  <h3>Honest limit</h3>
+  <p>No language model can guarantee that it never produces a wrong sentence. This report guarantees that unverified output
+  does not reach it: unproven answers are shown as not found, and every fact carries a page citation that a reviewer can check.</p>
+</div>
+
+<!-- ============ APPROVAL ============ -->
+<h1 class="section" id="approval">Approval</h1>
+<table class="grid approval">
+  <thead><tr><th style="width:24%">Role</th><th style="width:36%">Name</th><th style="width:18%">Date</th><th>Signature</th></tr></thead>
+  <tbody>
+    <tr><td>Prepared by</td><td>{{ organisation }} analysis pipeline</td><td>{{ model.control.report_date.strftime("%d %b %Y") }}</td><td></td></tr>
+    <tr><td>Reviewed and approved by</td><td>{{ model.control.approved_by }}</td><td>{% if model.control.approved_at %}{{ model.control.approved_at.strftime("%d %b %Y") }}{% endif %}</td><td></td></tr>
+  </tbody>
+</table>
+<p class="small">Tender reference {{ model.control.tender_reference }} &middot; Report version {{ model.control.report_version }} &middot; {{ model.classification }}</p>
+
+</body>
+</html>

@@ -1,0 +1,726 @@
+/* Interactive previews for the Solutions panels. Prefix: sv-. Loaded after solutions-page.css, so it overrides the
+   panel height and header. Each preview takes its colour from --accent set on the panel. */
+
+.sl-solution__visual {
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 18px;
+  min-height: 480px;
+}
+
+.sl-solution__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sl-solution__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sl-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sl-blue-deep);
+}
+
+.sl-live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22b583;
+  animation: sv-live 2s ease-out infinite;
+}
+
+@keyframes sv-live {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 181, 131, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(34, 181, 131, 0);
+  }
+}
+
+.sv {
+  width: 100%;
+}
+
+@keyframes sv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sv-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 1. Go / no-go: selectable criterion bars, a score ring and a verdict. */
+.sv-gonogo {
+  display: grid;
+  gap: 16px;
+}
+
+.sv-gonogo__bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  height: 230px;
+  padding: 30px 8px 44px;
+  border-bottom: 2px solid rgba(29, 111, 214, 0.16);
+}
+
+.sv-gonogo__bar {
+  position: relative;
+  flex: 1;
+  height: var(--h);
+  min-height: 40px;
+  border: 0;
+  border-radius: 14px 14px 6px 6px;
+  background: var(--accent);
+  opacity: 0.5;
+  cursor: pointer;
+  transform-origin: bottom;
+  animation: sv-grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--d);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes sv-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.sv-gonogo__bar:hover {
+  opacity: 0.85;
+  transform: translateY(-4px);
+}
+
+.sv-gonogo__bar.is-active {
+  opacity: 1;
+  box-shadow: 0 16px 30px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.sv-gonogo__bar:focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 3px;
+}
+
+.sv-gonogo__value {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--sl-ink);
+}
+
+.sv-gonogo__label {
+  position: absolute;
+  bottom: -34px;
+  left: -6px;
+  right: -6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--sl-ink);
+}
+
+.sv-gonogo__side {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.sv-score {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--p), rgba(29, 111, 214, 0.14) 0);
+  transition: background 0.6s ease;
+}
+
+.sv-score::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.sv-score > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sv-score strong {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--sl-ink);
+}
+
+.sv-score small {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sl-muted);
+}
+
+.sv-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--sl-body);
+  animation: sv-fade 0.4s ease both;
+}
+
+.sv-verdict {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: #f2a51a;
+}
+
+.sv-verdict.is-go {
+  background: #22b583;
+}
+
+/* 2. Tender pack: documents index in turn, with a scan line passing over the list. */
+.sv-pack {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.sv-pack__count {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--sl-muted);
+}
+
+.sv-pack__count strong {
+  margin-right: 6px;
+  font-size: 1.9rem;
+  color: var(--sl-ink);
+}
+
+.sv-pack__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-pack__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(13, 74, 148, 0.1);
+  animation: sv-rise 0.6s ease backwards;
+  animation-delay: var(--d);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sv-pack__list li:hover {
+  transform: translateX(6px);
+  box-shadow: 0 16px 30px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.sv-pack__file {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sl-ink);
+}
+
+.sv-pack__meta {
+  font-size: 0.74rem;
+  color: var(--sl-muted);
+}
+
+.sv-pack__bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(29, 111, 214, 0.12);
+  overflow: hidden;
+}
+
+.sv-pack__bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  animation: sv-fill 1.6s ease forwards;
+  animation-delay: calc(var(--d) + 0.3s);
+}
+
+@keyframes sv-fill {
+  to {
+    width: var(--p);
+  }
+}
+
+.sv-pack__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--sl-accent);
+  box-shadow: 0 0 14px rgba(255, 165, 0, 0.7);
+  animation: sv-scan 4.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sv-scan {
+  0% {
+    top: 12%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 96%;
+    opacity: 0;
+  }
+}
+
+/* 3. Queries: pick a question, see a typing pause, then the sourced answer. */
+.sv-chat {
+  display: grid;
+  gap: 16px;
+}
+
+.sv-chat__thread {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 230px;
+}
+
+.sv-chat__empty {
+  margin: 0;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed rgba(29, 111, 214, 0.35);
+  font-size: 0.9rem;
+  color: var(--sl-muted);
+  text-align: center;
+}
+
+.sv-chat__pair {
+  display: grid;
+  gap: 10px;
+  animation: sv-rise 0.5s ease both;
+}
+
+.sv-bubble {
+  display: block;
+  max-width: 88%;
+  padding: 11px 15px;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.sv-bubble--q {
+  justify-self: start;
+  border-bottom-left-radius: 6px;
+  background: #ffffff;
+  color: var(--sl-ink);
+  box-shadow: 0 8px 18px rgba(13, 74, 148, 0.1);
+}
+
+.sv-bubble--a {
+  justify-self: end;
+  border-bottom-right-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.sv-typing {
+  justify-self: end;
+  display: inline-flex;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.sv-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: sv-dot 1s ease-in-out infinite;
+}
+
+.sv-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.sv-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes sv-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.sv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sv-chip {
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--sl-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.sv-chip:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.sv-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sv-chip:focus-visible,
+.sv-meter:focus-visible,
+.sv-submit__btn:focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 3px;
+}
+
+/* 4. Factors: a ring showing the selected weighting, beside three selectable meters. */
+.sv-factors {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.sv-ring {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.sv-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.sv-ring circle {
+  fill: none;
+  stroke-width: 12;
+}
+
+.sv-ring__track {
+  stroke: rgba(29, 111, 214, 0.12);
+}
+
+.sv-ring__fill {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 302;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sv-ring__text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.sv-ring__text strong {
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--sl-ink);
+}
+
+.sv-ring__text small {
+  max-width: 90px;
+  margin-top: 4px;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sl-muted);
+}
+
+.sv-meters {
+  display: grid;
+  gap: 10px;
+}
+
+.sv-meter {
+  display: grid;
+  gap: 8px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--sl-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.sv-meter:hover {
+  transform: translateX(4px);
+  background: #ffffff;
+}
+
+.sv-meter.is-active {
+  border-color: var(--accent);
+  background: #ffffff;
+}
+
+.sv-meter__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sv-meter__track {
+  height: 8px;
+  border-radius: 8px;
+  background: rgba(29, 111, 214, 0.12);
+  overflow: hidden;
+}
+
+.sv-meter__track i {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  border-radius: 8px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: sv-grow-x 1.2s ease both;
+  animation-delay: var(--d);
+}
+
+@keyframes sv-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.sv-factors__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--sl-body);
+  animation: sv-fade 0.4s ease both;
+}
+
+/* 5. Submission: checklist ticks in turn, progress fills, and the check can be run on demand. */
+.sv-submit {
+  display: grid;
+  gap: 16px;
+}
+
+.sv-check-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-check-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(13, 74, 148, 0.08);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--sl-ink);
+  animation: sv-rise 0.5s ease both;
+  animation-delay: var(--d);
+}
+
+.sv-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  animation: sv-pop 0.4s ease both;
+  animation-delay: calc(var(--d) + 0.35s);
+}
+
+@keyframes sv-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.sv-progress {
+  height: 10px;
+  border-radius: 10px;
+  background: rgba(29, 111, 214, 0.12);
+  overflow: hidden;
+}
+
+.sv-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  animation: sv-fill-full 2.2s ease forwards 0.3s;
+}
+
+@keyframes sv-fill-full {
+  to {
+    width: 100%;
+  }
+}
+
+.sv-submit__btn {
+  justify-self: start;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sl-blue-deep);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(13, 74, 148, 0.22);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.sv-submit__btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.sv-submit__btn.is-done {
+  background: #22b583;
+  box-shadow: 0 12px 24px rgba(34, 181, 131, 0.3);
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  .sv-factors {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .sv-gonogo__side {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-live::before,
+  .sv-gonogo__bar,
+  .sv-pack__list li,
+  .sv-pack__bar i,
+  .sv-pack__scan,
+  .sv-typing i,
+  .sv-meter__track i,
+  .sv-check-list li,
+  .sv-tick,
+  .sv-progress span,
+  .sv-note,
+  .sv-factors__note,
+  .sv-chat__pair {
+    animation: none;
+  }
+
+  .sv-pack__bar i {
+    width: var(--p);
+  }
+
+  .sv-progress span {
+    width: 100%;
+  }
+}

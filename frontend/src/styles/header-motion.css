@@ -1,0 +1,97 @@
+/* Header motion: underline navigation and a calm shrink when the page scrolls.
+   The bar keeps the page container width and the logo keeps its original position.
+   Prefixed with .ax-header so these win over the base header rules in brand.css. */
+
+.ax-header {
+  transition: box-shadow 0.35s ease;
+}
+
+.ax-header.is-scrolled {
+  box-shadow: 0 10px 30px rgba(11, 31, 58, 0.08);
+}
+
+.ax-header .ax-header__bar {
+  min-height: 84px;
+  transition: min-height 0.35s ease;
+}
+
+.ax-header.is-scrolled .ax-header__bar {
+  min-height: 68px;
+}
+
+.ax-header .ax-brand img {
+  transition: height 0.35s ease;
+}
+
+.ax-header.is-scrolled .ax-brand img {
+  height: 56px;
+}
+
+/* Header buttons sit slightly further right, toward the edge of the header bar. */
+.ax-header .ax-header__actions {
+  margin-right: -12px;
+}
+
+/* Keep each link on one line, with room between links so they never read as one run of text. */
+.ax-header .ax-nav {
+  gap: clamp(6px, 1.2vw, 20px);
+}
+
+.ax-header .ax-nav__link {
+  position: relative;
+  padding: 10px 2px;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+/* Underline navigation: the line draws in from the left on hover and for the current page. */
+.ax-header .ax-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ax-header .ax-nav__link:hover,
+.ax-header .ax-nav__link[aria-current="page"],
+.ax-header .ax-nav__link[aria-expanded="true"] {
+  background: none;
+  color: var(--brand);
+}
+
+.ax-header .ax-nav__link:hover::after,
+.ax-header .ax-nav__link[aria-current="page"]::after,
+.ax-header .ax-nav__link[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
+.ax-header .ax-nav__link:focus-visible {
+  outline: 2px solid #ffa500;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1180px) {
+  .ax-header .ax-nav__link {
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-header,
+  .ax-header .ax-header__bar,
+  .ax-header .ax-brand img,
+  .ax-header .ax-nav__link,
+  .ax-header .ax-nav__link::after {
+    transition: none;
+  }
+}

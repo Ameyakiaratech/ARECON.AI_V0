@@ -1,0 +1,347 @@
+/* Home page: testimonials carousel. A large image card with a cream quote panel, side cards peeking in,
+   arrows, dots and a pause control. Loaded by the home entry only. */
+
+#testimonials {
+  --tq-card: min(940px, 70vw);
+  --tq-gap: 28px;
+  --tq-height: clamp(440px, 42vw, 540px);
+  --tq-ink: #0b1f3a;
+  --tq-cream: #f5f3f0;
+  --tq-muted: #4f6272;
+  --tq-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  position: relative;
+  padding: clamp(80px, 10vw, 120px) 0;
+  background: #f5f3f0;
+  overflow: hidden;
+}
+
+.tm-quotes__head {
+  margin-bottom: 52px;
+}
+
+.tm-quotes__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #013e6b;
+}
+
+.tm-quotes__eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #ffa500;
+}
+
+.tm-quotes__title {
+  margin: 16px 0 0;
+  color: var(--tq-ink);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* The viewport spans the full width so neighbouring cards show at the edges. */
+.tm-quotes__viewport {
+  position: relative;
+  height: var(--tq-height);
+}
+
+/* The track is centred on the viewport, then shifted by one card-and-gap per slide. */
+.tm-quotes__track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--tq-card) / 2);
+  display: flex;
+  gap: var(--tq-gap);
+  transform: translateX(calc(var(--i, 0) * -1 * (var(--tq-card) + var(--tq-gap))));
+  transition: transform 0.9s var(--tq-ease);
+}
+
+.tm-quotes__slide {
+  position: relative;
+  flex: none;
+  width: var(--tq-card);
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #1b2a3c;
+  opacity: 0.38;
+  transform: scale(0.94);
+  transition: opacity 0.7s var(--tq-ease), transform 0.9s var(--tq-ease);
+}
+
+.tm-quotes__slide.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.tm-quotes__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cream panel on the left of the active card, as in the reference layout. */
+.tm-quotes__panel {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  bottom: 40px;
+  width: min(440px, 52%);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 40px 36px;
+  background: var(--tq-cream);
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(11, 31, 58, 0.12);
+}
+
+.tm-quotes__label {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tq-muted);
+}
+
+.tm-quotes__panel blockquote {
+  margin: 22px 0 0;
+  flex: 1;
+}
+
+.tm-quotes__panel blockquote p {
+  margin: 0;
+  color: var(--tq-ink);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.tm-quotes__panel figcaption {
+  display: grid;
+  gap: 6px;
+  padding-top: 22px;
+  border-top: 1px solid #d9e0e7;
+}
+
+.tm-quotes__panel figcaption strong {
+  color: var(--tq-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.tm-quotes__panel figcaption span {
+  color: var(--tq-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* Arrows sit over the side cards, as in the reference. */
+.tm-quotes__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: -32px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(24, 24, 24, 0.9);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s var(--tq-ease);
+}
+
+.tm-quotes__arrow:hover {
+  background: #013e6b;
+}
+
+.tm-quotes__arrow:focus-visible,
+.tm-quotes__pause:focus-visible,
+.tm-quotes__dots button:focus-visible {
+  outline: 2px solid #013e6b;
+  outline-offset: 3px;
+}
+
+.tm-quotes__arrow--prev {
+  left: calc(50% - var(--tq-card) / 2 - 76px);
+}
+
+.tm-quotes__arrow--next {
+  right: calc(50% - var(--tq-card) / 2 - 76px);
+}
+
+.tm-quotes__pause {
+  position: absolute;
+  z-index: 3;
+  right: calc(50% - var(--tq-card) / 2 + 20px);
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tm-quotes__pause-icon,
+.tm-quotes__play-icon {
+  display: block;
+}
+
+.tm-quotes__pause-icon {
+  width: 12px;
+  height: 14px;
+  border-left: 4px solid #111;
+  border-right: 4px solid #111;
+}
+
+.tm-quotes__play-icon {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid #111;
+}
+
+.tm-quotes__dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tm-quotes__dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b8c5d1;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s var(--tq-ease);
+}
+
+.tm-quotes__dots button.is-active {
+  background: #013e6b;
+  transform: scale(1.25);
+}
+
+@media (max-width: 1100px) {
+  #testimonials {
+    --tq-card: min(900px, 78vw);
+  }
+
+  .tm-quotes__arrow--prev {
+    left: 12px;
+  }
+
+  .tm-quotes__arrow--next {
+    right: 12px;
+  }
+}
+
+/* Mobile: one card at a time, the panel drops below the image. */
+@media (max-width: 760px) {
+  #testimonials {
+    --tq-card: 88vw;
+    --tq-height: auto;
+  }
+
+  .tm-quotes__viewport {
+    height: auto;
+    padding-bottom: 8px;
+  }
+
+  .tm-quotes__track {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    display: block;
+    margin: 0 auto;
+    width: var(--tq-card);
+    transform: none;
+    transition: none;
+  }
+
+  .tm-quotes__slide {
+    display: none;
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .tm-quotes__slide.is-active {
+    display: block;
+    transform: none;
+    opacity: 1;
+  }
+
+  .tm-quotes__image {
+    position: relative;
+    display: block;
+    height: 220px;
+  }
+
+  .tm-quotes__panel {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    width: auto;
+    margin: -48px 16px 16px;
+    padding: 28px 24px;
+  }
+
+  .tm-quotes__arrow {
+    top: auto;
+    bottom: 96px;
+    width: 48px;
+    height: 48px;
+    margin-top: 0;
+  }
+
+  .tm-quotes__arrow--prev {
+    left: 8px;
+  }
+
+  .tm-quotes__arrow--next {
+    right: 8px;
+  }
+
+  .tm-quotes__pause {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-quotes__track,
+  .tm-quotes__slide,
+  .tm-quotes__arrow,
+  .tm-quotes__dots button {
+    transition: none;
+  }
+}

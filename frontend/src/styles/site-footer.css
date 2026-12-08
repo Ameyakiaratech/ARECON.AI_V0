@@ -1,0 +1,141 @@
+/* Site footer: a translucent blue panel with white text. Text contrast is kept high on purpose. */
+
+.sf {
+  position: relative;
+  margin-top: 0;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(255, 165, 0, 0.14), transparent 38%),
+    linear-gradient(180deg, rgba(1, 62, 107, 0.93) 0%, rgba(1, 45, 80, 0.97) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-primary);
+}
+
+.sf__inner {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 84px) 0 28px;
+}
+
+.sf__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr);
+  gap: clamp(28px, 4vw, 56px);
+}
+
+/* Explicit colours with the footer prefix, so the global heading and body colours cannot override them. */
+.sf h2.sf__heading {
+  margin: 0 0 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffc247;
+}
+
+.sf p,
+.sf address {
+  color: #ffffff;
+}
+
+.sf__logo {
+  display: inline-block;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.sf__logo img {
+  display: block;
+  height: 56px;
+  width: auto;
+}
+
+.sf__tagline {
+  margin: 16px 0 0;
+  max-width: 28ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+.sf__col ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sf a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.sf a:hover,
+.sf a:focus-visible {
+  color: #ffc247;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sf a:focus-visible {
+  outline: 2px solid #ffc247;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sf__address {
+  font-style: normal;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #ffffff;
+}
+
+.sf__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-top: clamp(36px, 4.5vw, 52px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.82rem;
+  color: #ffffff;
+}
+
+.sf__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+.sf__legal-links a {
+  font-size: 0.82rem;
+}
+
+@media (max-width: 960px) {
+  .sf__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sf__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .sf__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf__legal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

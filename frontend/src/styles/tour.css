@@ -1,0 +1,80 @@
+/* Workspace product tour (tour.js). Loaded by app.html only. */
+.tour { position: fixed; inset: 0; z-index: 2000; pointer-events: none; font-family: inherit; }
+.tour__backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); pointer-events: auto; }
+.tour__backdrop[hidden] { display: none; }
+
+/* The spotlight: a transparent window whose large shadow dims everything else. */
+.tour__spot {
+  position: fixed;
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.55);
+  border: 2px solid #ffffff;
+  transition: top 0.3s ease, left 0.3s ease, width 0.3s ease, height 0.3s ease;
+  pointer-events: none;
+}
+.tour__spot[hidden] { display: none; }
+
+.tour__card {
+  position: fixed;
+  width: min(360px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 22px 22px 18px;
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.18);
+  color: #344054;
+  pointer-events: auto;
+  transition: top 0.3s ease, left 0.3s ease;
+}
+.tour__card.is-centred {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: none;
+}
+.tour__card.is-sheet {
+  top: auto;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: auto;
+}
+
+.tour__progress {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #667085;
+}
+.tour__title { margin: 0 0 8px; font-size: 1.05rem; font-weight: 600; color: #101828; line-height: 1.35; }
+.tour__body { margin: 0; font-size: 0.93rem; line-height: 1.6; color: #475467; }
+
+.tour__dots { display: flex; gap: 6px; margin: 16px 0 14px; }
+.tour__dot { width: 6px; height: 6px; border-radius: 50%; background: #d0d5dd; }
+.tour__dot.is-done { background: #98a2b3; }
+.tour__dot.is-active { width: 18px; border-radius: 3px; background: #0f3d5e; }
+
+.tour__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tour__nav { display: flex; gap: 8px; }
+.tour__skip {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #667085;
+  cursor: pointer;
+}
+.tour__skip:hover { color: #101828; text-decoration: underline; }
+.tour__card .btn:focus-visible,
+.tour__skip:focus-visible { outline: 2px solid #1d5a84; outline-offset: 2px; }
+.tour__card [hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tour__spot,
+  .tour__card { transition: none; }
+}

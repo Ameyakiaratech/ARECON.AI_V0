@@ -1,0 +1,86 @@
+/* Full-screen landing page with the ARECON.AI cinematic. Prefix: lp-. Colours follow the video's navy and white. */
+
+html:has(.lp),
+body:has(.lp) {
+  margin: 0;
+  height: 100%;
+  background: #04101f;
+}
+
+.lp {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #04101f;
+}
+
+.lp__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lp__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 16, 31, 0) 55%, rgba(4, 16, 31, 0.6) 100%);
+  pointer-events: none;
+}
+
+.lp__btn {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(40px, 9vh, 88px);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: var(--font-primary, system-ui, sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateX(-50%);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.lp__btn svg {
+  animation: lp-nudge 1.8s ease-in-out infinite;
+}
+
+.lp__btn:hover {
+  background: #ffffff;
+  color: #0b2545;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.lp__btn:focus-visible {
+  outline: 2px solid #ffa500;
+  outline-offset: 4px;
+}
+
+@keyframes lp-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp__btn svg {
+    animation: none;
+  }
+}

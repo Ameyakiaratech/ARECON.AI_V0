@@ -1,0 +1,264 @@
+/* Inner pages: Our team, Solutions and How it works. Loaded by those entries only.
+   Shared hero, section and call-to-action styles, so the three pages read as one family. */
+
+.ip-page {
+  --ip-ink: #0b1f3a;
+  --ip-navy: #013e6b;
+  --ip-body: #2b3f50;
+  --ip-muted: #4f6272;
+  --ip-rule: #d9e0e7;
+  --ip-ice: #8fd3ff;
+  --ip-accent: #ffa500;
+  --ip-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Hero ---------------------------------------------------------- */
+.ip-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 168px 0 104px;
+  background: var(--ip-ink);
+  color: #fff;
+}
+
+.ip-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(143, 211, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 211, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 70% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 0%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.ip-hero::after {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: -30%;
+  width: 60%;
+  height: 120%;
+  background: radial-gradient(closest-side, rgba(1, 62, 107, 0.7), transparent);
+  pointer-events: none;
+}
+
+.ip-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.ip-crumbs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 26px;
+  font-size: 0.82rem;
+  color: #8ea6c1;
+}
+
+.ip-crumbs a {
+  color: #8ea6c1;
+  text-decoration: none;
+}
+
+.ip-crumbs a:hover {
+  color: #fff;
+}
+
+.ip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ip-ice);
+}
+
+.ip-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--ip-accent);
+}
+
+.ip-hero h1 {
+  max-width: 19ch;
+  margin: 20px 0 24px;
+  color: #fff;
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  animation: ip-rise 0.9s var(--ip-ease) both;
+}
+
+.ip-hero__lead {
+  max-width: 62ch;
+  margin: 0;
+  color: #b8cbe0;
+  font-size: 1.12rem;
+  line-height: 1.7;
+  animation: ip-rise 0.9s var(--ip-ease) 0.15s both;
+}
+
+.ip-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+  animation: ip-rise 0.9s var(--ip-ease) 0.3s both;
+}
+
+@keyframes ip-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Sections ------------------------------------------------------ */
+.ip-section {
+  padding: clamp(72px, 9vw, 112px) 0;
+  background: #fff;
+}
+
+.ip-section--tint {
+  background: #eef1f4;
+  border-block: 1px solid #d9e0e7;
+}
+
+.ip-section--ink {
+  background: var(--ip-ink);
+  color: #fff;
+}
+
+.ip-section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+
+.ip-h2 {
+  margin: 16px 0 0;
+  color: var(--ip-ink);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ip-section--ink .ip-h2 {
+  color: #fff;
+}
+
+.ip-section__lead {
+  margin: 0;
+  color: var(--ip-muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+/* ---------- Buttons used on these pages ----------------------------------- */
+.ip-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 9vw, 104px) 0;
+  background: var(--ip-ink);
+  color: #fff;
+  text-align: left;
+}
+
+.ip-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, rgba(143, 211, 255, 0.035) 0 1px, transparent 1px 22px);
+  pointer-events: none;
+}
+
+.ip-cta__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.ip-cta h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.ip-cta p {
+  margin: 14px 0 0;
+  color: #b8cbe0;
+  font-size: 1.02rem;
+}
+
+.ip-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 26px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s var(--ip-ease), background 0.3s var(--ip-ease), color 0.3s var(--ip-ease);
+}
+
+.ip-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ip-btn--primary {
+  background: var(--ip-accent);
+  color: var(--ip-ink);
+}
+
+.ip-btn--ghost {
+  border: 1px solid rgba(143, 211, 255, 0.45);
+  color: #fff;
+}
+
+.ip-btn--ghost:hover {
+  background: rgba(143, 211, 255, 0.08);
+}
+
+.ip-btn--dark {
+  background: var(--ip-navy);
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .ip-section__head,
+  .ip-cta__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .ip-hero {
+    padding: 140px 0 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ip-hero h1,
+  .ip-hero__lead,
+  .ip-hero__actions {
+    animation: none !important;
+  }
+
+  .ip-btn {
+    transition: none;
+  }
+}

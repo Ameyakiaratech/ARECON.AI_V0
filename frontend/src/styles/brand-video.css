@@ -1,0 +1,24 @@
+/* Home page: ARECON.AI brand video, placed after Solutions. Loaded by the home entry only. */
+
+.ax-brand-video {
+  padding: clamp(24px, 3vw, 40px) 0 clamp(56px, 7vw, 96px);
+  background: #fff;
+}
+
+.ax-brand-video__frame {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d9e0e7;
+  border-radius: 16px;
+  background: #0b1f3a;
+  box-shadow: 0 24px 60px rgba(1, 62, 107, 0.12);
+}
+
+/* Full width of the content column. Height follows the video's own ratio, so the whole frame shows. */
+.ax-brand-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  background: #0b1f3a;
+}

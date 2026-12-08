@@ -1,0 +1,374 @@
+/* Subscriptions page. Light theme, one colour per tier. Loaded by the subscription entry only.
+   The comparison table and plan chooser keep their site classes; this file sets the layout around them. */
+
+.sb-page {
+  --sb-ink: #0b1f3a;
+  --sb-navy: #013e6b;
+  --sb-body: #2b3f50;
+  --sb-muted: #5b6b7a;
+  --sb-rule: #e1e7ee;
+  --sb-accent: #ffa500;
+  --sb-accent-ink: #9a5b00;
+  --sb-sky: #0369a1;
+  --sb-teal: #0f766e;
+  color: var(--sb-body);
+  font-family: var(--font-primary);
+}
+
+.sb-page h1,
+.sb-page h2,
+.sb-page h3 {
+  color: var(--sb-ink);
+  letter-spacing: -0.02em;
+}
+
+.sb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sb-accent-ink);
+}
+
+.sb-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--sb-accent);
+}
+
+/* Hero: the tagline on the left, the growth photograph in a framed panel on the right. */
+.sb-hero {
+  padding: clamp(28px, 3.5vw, 48px) 0 clamp(56px, 7vw, 80px);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(3, 105, 161, 0.1), transparent 40%),
+    #ffffff;
+}
+
+.sb-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.sb-page .sb-hero h1 {
+  margin: 18px 0 0;
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.sb-hero__tagline {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--sb-navy);
+}
+
+.sb-hero__lead {
+  max-width: 50ch;
+  margin: 22px 0 0;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--sb-muted);
+}
+
+.sb-hero__photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3.2;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(11, 31, 58, 0.14);
+}
+
+.sb-hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sb-hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(11, 31, 58, 0.25));
+}
+
+/* Tiers: three cards. The middle card sits slightly higher, so the three read as a progression. */
+.sb-tiers {
+  padding: clamp(40px, 5vw, 64px) 0 0;
+}
+
+.sb-tiers__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.sb-tier {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 28px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--sb-rule);
+  box-shadow: 0 18px 40px rgba(11, 31, 58, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sb-tier:nth-child(2) {
+  transform: translateY(-14px);
+}
+
+.sb-tier:hover {
+  box-shadow: 0 28px 56px rgba(11, 31, 58, 0.14);
+}
+
+.sb-tier:nth-child(2):hover {
+  transform: translateY(-20px);
+}
+
+.sb-tier__head {
+  padding: 30px 28px 26px;
+  color: #fff;
+}
+
+.sb-tier--sky .sb-tier__head {
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+}
+
+.sb-tier--amber .sb-tier__head {
+  background: linear-gradient(135deg, #ffc247, #ff8a00);
+  color: var(--sb-ink);
+}
+
+.sb-tier--teal .sb-tier__head {
+  background: linear-gradient(135deg, #14b8a6, #0f766e);
+}
+
+.sb-tier__step {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.sb-tier__head h2 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+  color: inherit;
+}
+
+.sb-tier__seats {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.sb-tier__summary {
+  margin: 22px 28px 0;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--sb-muted);
+}
+
+.sb-tier__list {
+  display: grid;
+  gap: 12px;
+  margin: 22px 28px 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.sb-tier__list li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.sb-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.sb-tier--sky .sb-check {
+  background: #0369a1;
+}
+
+.sb-tier--amber .sb-check {
+  background: #ff8a00;
+}
+
+.sb-tier--teal .sb-check {
+  background: #0f766e;
+}
+
+.sb-soon {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid #d6dde5;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sb-muted);
+  white-space: nowrap;
+}
+
+.sb-tier__cta {
+  display: inline-flex;
+  justify-content: center;
+  margin: auto 28px 0;
+  padding: 13px 18px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.3s ease;
+}
+
+.sb-tier--sky .sb-tier__cta {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.sb-tier--amber .sb-tier__cta {
+  background: #fff1d6;
+  color: #92400e;
+}
+
+.sb-tier--teal .sb-tier__cta {
+  background: #ccfbf1;
+  color: #115e59;
+}
+
+.sb-tier__cta:hover {
+  filter: brightness(0.96);
+}
+
+.sb-tiers__note {
+  margin: 28px 0 0;
+  font-size: 0.9rem;
+  color: var(--sb-muted);
+}
+
+/* Lower sections. */
+.sb-section {
+  padding: clamp(64px, 8vw, 104px) 0 0;
+}
+
+.sb-section--choose {
+  margin-top: clamp(64px, 8vw, 104px);
+  padding-bottom: clamp(64px, 8vw, 104px);
+  background: linear-gradient(180deg, #f6f8fb 0%, #fffaf0 100%);
+}
+
+.sb-section__head {
+  margin-bottom: 36px;
+}
+
+.sb-section__head h2 {
+  margin: 16px 0 10px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.sb-section__head p {
+  max-width: 60ch;
+  margin: 0;
+  line-height: 1.7;
+  color: var(--sb-muted);
+}
+
+.sb-compare {
+  padding: 8px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #e0f2fe, #fff1d6 50%, #ccfbf1);
+}
+
+.sb-compare .card {
+  border-radius: 18px;
+}
+
+/* Previous and next: one slim line of links, matching How it works. */
+.sb-chapters {
+  padding: 0 0 18px;
+}
+
+.sb-chapters__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--sb-rule);
+  font-size: 0.9rem;
+}
+
+.sb-chapters__nav a {
+  color: var(--sb-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sb-chapters__nav a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+  .sb-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sb-tiers__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sb-tier:nth-child(2),
+  .sb-tier:nth-child(2):hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sb-hero__markers {
+    grid-auto-flow: row;
+    justify-content: stretch;
+  }
+
+  .sb-chapters__nav {
+    flex-direction: column;
+  }
+
+  .sb-chapters__nav a:last-child {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-tier,
+  .sb-tier__cta {
+    transition: none;
+  }
+}

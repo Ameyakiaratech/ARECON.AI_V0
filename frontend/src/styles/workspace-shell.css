@@ -1,0 +1,798 @@
+/* Workspace shell: the closable glass sidebar, the + toggle, the filter bar, the dashboard, settings and feedback.
+   Prefix: wsh-. Loaded after site.css, so these rules win over the legacy .app and .app__side styles. */
+
+:root {
+  --wsh-ink: #0b2545;
+  --wsh-body: #2a4262;
+  --wsh-muted: #5a7090;
+  --wsh-blue: #1d6fd6;
+  --wsh-blue-deep: #0d4a94;
+  --wsh-amber: #f2a51a;
+  --wsh-line: rgba(13, 74, 148, 0.12);
+}
+
+/* ---------- Layout: the sidebar slides away instead of taking space ---------- */
+
+.wsh-app {
+  grid-template-columns: 264px minmax(0, 1fr);
+  transition: grid-template-columns 0.35s ease;
+  background: linear-gradient(180deg, #f3f9ff 0%, #eaf4fd 60%, #f5f9ff 100%);
+}
+
+.wsh-app.is-collapsed {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+/* ---------- Sidebar: transparent, light-blue gradient, text first ---------- */
+
+.wsh-side {
+  width: 264px;
+  padding: 22px 16px 18px;
+  gap: 8px;
+  background:
+    linear-gradient(180deg, rgba(222, 239, 255, 0.85) 0%, rgba(197, 225, 255, 0.6) 55%, rgba(232, 245, 255, 0.78) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-right: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 10px 0 40px rgba(30, 90, 160, 0.08);
+  color: var(--wsh-ink);
+  overflow-y: auto;
+  transition: transform 0.35s ease, visibility 0.35s ease;
+}
+
+.wsh-app.is-collapsed .wsh-side {
+  transform: translateX(-100%);
+  visibility: hidden;
+}
+
+.wsh-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 10px 18px;
+  text-decoration: none;
+}
+
+.wsh-brand__logo {
+  height: 42px;
+  width: auto;
+}
+
+.wsh-brand__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wsh-blue-deep);
+}
+
+.wsh-nav {
+  display: grid;
+  gap: 14px;
+}
+
+.wsh-nav__group {
+  display: grid;
+  gap: 3px;
+}
+
+.wsh-nav__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wsh-blue-deep);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.wsh-nav__title:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.wsh-nav__title:focus-visible {
+  outline: 2px solid var(--wsh-amber);
+  outline-offset: 2px;
+}
+
+.wsh-nav__chevron {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.wsh-nav__group:not(.is-open) .wsh-nav__chevron {
+  transform: rotate(-90deg);
+}
+
+.wsh-nav__panel {
+  display: grid;
+  gap: 3px;
+}
+
+.wsh-nav__panel[hidden] {
+  display: none;
+}
+
+.wsh-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  color: var(--wsh-ink);
+  font-size: 0.97rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wsh-nav__item svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  color: var(--wsh-blue-deep);
+}
+
+.wsh-nav__item:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateX(3px);
+}
+
+.wsh-nav__item.is-active {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px rgba(30, 90, 160, 0.14);
+  color: var(--wsh-blue-deep);
+}
+
+.wsh-nav__item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--wsh-amber);
+}
+
+.wsh-subnav {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 6px 34px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(13, 74, 148, 0.2);
+}
+
+.wsh-subnav a {
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--wsh-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wsh-subnav a:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--wsh-ink);
+}
+
+.wsh-subnav a.is-active {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--wsh-blue-deep);
+}
+
+.wsh-side .app__user {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: var(--wsh-body);
+}
+
+.wsh-side .app__user b {
+  color: var(--wsh-ink);
+}
+
+/* ---------- The + toggle, bottom left. It turns into an x while the sidebar is open. ---------- */
+
+.wsh-toggle {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px dotted rgba(13, 74, 148, 0.55);
+  border-radius: 50%;
+  background: var(--wsh-ink);
+  box-shadow: 0 16px 34px rgba(11, 37, 69, 0.3);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.wsh-toggle:hover {
+  background: var(--wsh-blue-deep);
+  transform: scale(1.06);
+}
+
+.wsh-toggle:focus-visible {
+  outline: 2px solid var(--wsh-amber);
+  outline-offset: 4px;
+}
+
+.wsh-toggle__plus {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  transition: transform 0.35s ease;
+}
+
+.wsh-toggle__plus::before,
+.wsh-toggle__plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #ffffff;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.wsh-toggle__plus::before {
+  width: 22px;
+  height: 2.5px;
+}
+
+.wsh-toggle__plus::after {
+  width: 2.5px;
+  height: 22px;
+}
+
+.wsh-toggle[aria-expanded="true"] .wsh-toggle__plus {
+  transform: rotate(45deg);
+}
+
+/* ---------- Shared controls ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.wsh-h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: var(--wsh-ink);
+}
+
+.wsh-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wsh-chip {
+  padding: 7px 14px;
+  border: 1px solid var(--wsh-line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--wsh-body);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.wsh-chip:hover {
+  background: #f1f7ff;
+}
+
+.wsh-chip.is-active {
+  background: var(--wsh-blue-deep);
+  border-color: var(--wsh-blue-deep);
+  color: #ffffff;
+}
+
+.wsh-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.wsh-filter__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.wsh-filter__search svg {
+  position: absolute;
+  left: 14px;
+  color: var(--wsh-muted);
+  pointer-events: none;
+}
+
+.wsh-filter__search input {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  border: 1px solid var(--wsh-line);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--wsh-ink);
+  font: inherit;
+}
+
+.wsh-filter__search input:focus {
+  outline: none;
+  border-color: var(--wsh-blue);
+  box-shadow: 0 0 0 4px rgba(29, 111, 214, 0.15);
+}
+
+.wsh-filter__sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wsh-filter__count {
+  margin-left: auto;
+}
+
+/* ---------- Dashboard ---------- */
+
+.wsh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wsh-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.wsh-kpi {
+  display: grid;
+  gap: 6px;
+  padding: 20px 22px;
+  border: 1px solid var(--wsh-line);
+  border-left: 4px solid var(--wsh-blue);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--wsh-ink);
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(30, 90, 160, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wsh-kpi:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px rgba(30, 90, 160, 0.14);
+}
+
+.wsh-kpi--amber {
+  border-left-color: var(--wsh-amber);
+}
+
+.wsh-kpi--green {
+  border-left-color: #22b583;
+}
+
+.wsh-kpi__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--wsh-muted);
+}
+
+.wsh-kpi__value {
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--wsh-ink);
+}
+
+.wsh-kpi__hint {
+  font-size: 0.8rem;
+  color: var(--wsh-muted);
+}
+
+.wsh-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.wsh-dash-panel--wide {
+  grid-column: 1 / -1;
+}
+
+.wsh-bars {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wsh-bars__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--wsh-ink);
+}
+
+.wsh-bars__track {
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: #e9f1fb;
+  overflow: hidden;
+}
+
+.wsh-bars__fill {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.8s ease;
+}
+
+.wsh-bars__fill--blue {
+  background: #1d6fd6;
+}
+
+.wsh-bars__fill--teal {
+  background: #13a3a3;
+}
+
+.wsh-bars__fill--slate {
+  background: #7a8aa3;
+}
+
+.wsh-bars__fill--amber {
+  background: #f2a51a;
+}
+
+.wsh-bars__fill--green {
+  background: #22b583;
+}
+
+.wsh-bars__fill--red {
+  background: #d9534f;
+}
+
+.wsh-activity {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wsh-activity li + li {
+  border-top: 1px solid var(--wsh-line);
+}
+
+.wsh-activity a {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 120px 110px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  color: var(--wsh-ink);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.wsh-activity a:hover {
+  background: #f1f7ff;
+}
+
+.wsh-activity__kind {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.wsh-activity__kind--pre {
+  background: #e3efff;
+  color: var(--wsh-blue-deep);
+}
+
+.wsh-activity__kind--tender {
+  background: #fff1d6;
+  color: #8a5a00;
+}
+
+.wsh-activity__name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wsh-activity__status {
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  color: var(--wsh-body);
+}
+
+.wsh-attention {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wsh-attention a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff7e6;
+  color: #7a4f00;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wsh-attention a:hover {
+  background: #ffefcc;
+}
+
+/* ---------- Settings ---------- */
+
+.wsh-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.wsh-settings-panel {
+  align-self: start;
+}
+
+.wsh-dl {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 0;
+}
+
+.wsh-dl dt {
+  font-size: 0.88rem;
+  color: var(--wsh-muted);
+}
+
+.wsh-dl dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--wsh-ink);
+}
+
+.wsh-field-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wsh-field-group legend {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--wsh-ink);
+}
+
+.wsh-field-group p {
+  margin: 10px 0 0;
+}
+
+.wsh-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #eef4fb;
+}
+
+.wsh-segmented__item {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wsh-body);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wsh-segmented__item.is-active {
+  background: #ffffff;
+  color: var(--wsh-blue-deep);
+  box-shadow: 0 4px 12px rgba(30, 90, 160, 0.14);
+}
+
+/* ---------- Feedback ---------- */
+
+.wsh-feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.wsh-feedback__form {
+  display: grid;
+  gap: 18px;
+}
+
+.wsh-feedback__form .field {
+  display: grid;
+  gap: 6px;
+}
+
+.wsh-rating {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wsh-rating legend {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--wsh-ink);
+}
+
+.wsh-rating__stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wsh-star {
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: #c3cfe0;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.wsh-star.is-on {
+  color: var(--wsh-amber);
+}
+
+.wsh-star:hover {
+  transform: scale(1.12);
+}
+
+.wsh-rating__stars .small {
+  margin-left: 10px;
+}
+
+.wsh-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--wsh-body);
+}
+
+.wsh-feedback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wsh-tips {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--wsh-body);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1180px) {
+  .wsh-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .wsh-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wsh-app.is-collapsed .wsh-side {
+    display: none;
+  }
+
+  .wsh-side {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+    visibility: visible;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .wsh-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wsh-nav__group {
+    grid-column: 1 / -1;
+  }
+
+  .wsh-dash-grid,
+  .wsh-feedback,
+  .wsh-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wsh-activity a {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .wsh-activity__status,
+  .wsh-activity__date {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .wsh-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wsh-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wsh-filter__count {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wsh-app,
+  .wsh-side,
+  .wsh-toggle,
+  .wsh-toggle__plus,
+  .wsh-bars__fill,
+  .wsh-nav__item {
+    transition: none;
+  }
+}

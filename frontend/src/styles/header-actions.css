@@ -1,0 +1,86 @@
+/* Header actions: Book a demo (outlined) and Start tender analysis (filled), side by side. */
+
+.ax-header .ax-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.ax-header .ax-header__demo,
+.ax-header .ax-header__start {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.ax-header .ax-header__demo {
+  border: 1px solid #013e6b;
+  color: #013e6b;
+  background: #ffffff;
+}
+
+.ax-header .ax-header__demo:hover {
+  background: #eef4fa;
+}
+
+.ax-header .ax-header__start {
+  border: 1px solid #013e6b;
+  background: #013e6b;
+  color: #ffffff;
+}
+
+.ax-header .ax-header__start span {
+  transition: transform 0.3s ease;
+}
+
+.ax-header .ax-header__start:hover {
+  background: #0b1f3a;
+  border-color: #0b1f3a;
+}
+
+.ax-header .ax-header__start:hover span {
+  transform: translateX(3px);
+}
+
+.ax-header .ax-header__demo:focus-visible,
+.ax-header .ax-header__start:focus-visible {
+  outline: 2px solid #ffa500;
+  outline-offset: 3px;
+}
+
+/* Tablet and small laptop widths: tighter nav and actions so the whole bar fits on one line. */
+@media (max-width: 1180px) {
+  .ax-header .ax-brand img {
+    height: 56px;
+  }
+
+  .ax-header .ax-nav__link {
+    padding: 8px 9px;
+    font-size: 0.92rem;
+  }
+
+  .ax-header .ax-header__actions {
+    gap: 8px;
+  }
+
+  .ax-header .ax-header__demo,
+  .ax-header .ax-header__start {
+    padding: 9px 14px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .ax-header .ax-header__actions {
+    margin-left: 0;
+  }
+}
